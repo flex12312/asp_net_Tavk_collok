@@ -1,0 +1,47 @@
+﻿@using asp_net_Tavk_collok.ViewModels
+
+@model ProjectEditViewModel
+
+@{
+    ViewData["Title"] = Model.Id > 0 ? "Редактировать проект" : "Добавить проект";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+
+    <form asp-action="EditProject" method="post" asp-antiforgery="true">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Название (макс 15 символов)</label>
+            <input asp-for="Name" class="form-control" maxlength="15" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Author" class="form-label">Автор (Имя Фамилия)</label>
+            <input asp-for="Author" class="form-control" />
+            <span asp-validation-for="Author" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ClassLevel" class="form-label">Класс (1-11)</label>
+            <input asp-for="ClassLevel" type="number" min="1" max="11" class="form-control" />
+            <span asp-validation-for="ClassLevel" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Описание</label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
